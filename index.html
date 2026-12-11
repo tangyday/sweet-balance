@@ -123,6 +123,10 @@
 .auth-form .field input{width:100%;font-size:16px}
 .auth-form>.primary{width:100%;margin-top:2px}
 .auth-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+@media (hover:hover) and (pointer:fine){
+  #login > .auth-links{max-width:360px;margin-inline:auto}
+  #authIntro{white-space:pre-line;word-break:keep-all}
+}
 .auth-message{font-size:13px;min-height:1.3em;margin:12px 0;color:#58487e}
 .auth-message.error{color:#9b2949}
 .link-dialog{width:min(400px,calc(100% - 26px));max-height:calc(100% - 26px);border:1px solid #ded6f4;border-radius:20px;padding:20px;color:#342957;background:#fff}
@@ -140,7 +144,7 @@
 <section id="login" class="login hidden" aria-labelledby="authTitle">
   <div class="logo" aria-hidden="true">💜</div>
   <h2 id="authTitle">나를 위한 달콤한 기록</h2>
-  <p id="authIntro">같은 계정으로 로그인하면 휴대폰과 PC에서 기록을 이어 볼 수 있어.</p>
+  <p id="authIntro">같은 계정으로 로그인하면 휴대폰과 PC에서&#10;기록을 이어 볼 수 있어.</p>
   <form id="authForm" class="auth-form">
     <div class="field"><label for="authEmail">이메일</label><input id="authEmail" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" required maxlength="254" placeholder="name@example.com"></div>
     <div class="field" id="passwordField"><label for="authPassword">비밀번호</label><input id="authPassword" name="password" type="password" autocomplete="current-password" required></div>
@@ -399,7 +403,7 @@ function setAuthMode(mode) {
   $('authTitle').textContent = signup ? '회원가입' : reset ? '비밀번호 재설정' : '나를 위한 달콤한 기록';
   $('authIntro').textContent = signup ? '사용할 이메일과 6자 이상의 비밀번호를 입력해 줘.'
     : reset ? '가입한 이메일로 비밀번호 재설정 링크를 받을 수 있어.'
-    : '같은 계정으로 로그인하면 휴대폰과 PC에서 기록을 이어 볼 수 있어.';
+    : '같은 계정으로 로그인하면 휴대폰과 PC에서\n기록을 이어 볼 수 있어.';
   $('passwordField').classList.toggle('hidden', reset);
   $('authPassword').required = !reset;
   $('authPassword').disabled = reset;
