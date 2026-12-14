@@ -114,7 +114,7 @@
 .service-footer{margin:24px 0 0;padding:14px 0;text-align:center;color:#69607a;font-size:12px}
 .service-footer nav{display:flex;justify-content:center;gap:4px 14px;flex-wrap:wrap}
 .service-footer a,.settings-legal a{display:inline-block;color:#635194;text-underline-offset:3px;padding:6px 0}
-.service-footer p{margin:8px 0 0}
+.service-footer p{margin:8px 0 0;text-align:left;word-break:keep-all}
 .settings-legal{display:flex;flex-wrap:wrap;gap:0 10px;padding:4px 7px 0;font-size:12px}
 
 .auth-form{display:grid;gap:13px;max-width:360px;margin:20px auto 0;text-align:left}
@@ -203,7 +203,11 @@
 }
 
 /* 월간 통계 공통 제목 */
-.metrics-heading{margin:0 0 10px 2px;font-size:16px;font-weight:750;letter-spacing:-.35px;color:var(--ink)}
+.metrics-heading{margin:0 0 10px 25px;font-size:16px;font-weight:750;letter-spacing:-.35px;color:var(--ink)}
+/* 달력 제목 및 통계 카드 내부의 왼쪽 시작점 정렬 */
+@media(max-width:880px){.metrics-heading{margin-left:20px}}
+@media(max-width:600px){.metrics .metric-group>.metric:first-child{padding-left:12px}}
+@media(max-width:480px){.metrics-heading{margin-left:17px}}
 </style>
 </head>
 <body>
@@ -265,7 +269,7 @@
     <a href="./privacy.html">개인정보처리방침</a>
     <a href="./account-deletion.html">계정 및 기록 삭제 요청</a>
   </nav>
-  <p>달콤한 균형은 개인 건강 기록용입니다. 의료기기가 아니며 진단·치료·의학적 조언을 제공하지 않습니다. 건강 관련 판단은 의료진에게 문의해 주세요.</p>
+  <p>달콤한 균형은 개인 건강 기록용입니다.<br>진단·치료·의학적 조언을 제공하지 않습니다.<br>건강 관련 판단은 의료진에게 문의해 주세요.</p>
 </footer>
 </div><div id="recordOverlay" class="record-overlay hidden" role="presentation"><section id="recordDialog" class="record-dialog" role="dialog" aria-modal="true" aria-labelledby="recordTitle" tabindex="-1"><div class="record-dialog-head"><div><h3 id="recordTitle">하루 기록</h3><p>입력한 항목만 모아봤어 💜</p></div><button type="button" id="recordClose" class="record-close" aria-label="팝업 닫기">×</button></div><div id="recordContent"></div><div class="record-dialog-actions"><button type="button" id="recordDismiss" class="btn small">닫기</button><button type="button" id="recordEdit" class="btn primary small">기록 수정하기</button></div></section></div><div id="toast" class="hidden" role="status" aria-live="polite"></div>
 <dialog id="monthPicker" class="link-dialog" aria-labelledby="monthPickerTitle">
